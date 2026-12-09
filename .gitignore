@@ -1,0 +1,44 @@
+# Data (never commit raw/processed data)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model artifacts (we DO commit the trained model so the live demo works)
+models/*
+!models/.gitkeep
+!models/ml_pipeline.joblib
+
+# Generated outputs (only the small demo assets are committed)
+outputs/*
+!outputs/.gitkeep
+!outputs/comparison_table.csv
+!outputs/comparison.json
+!outputs/ml_metrics.json
+!outputs/eda_label_distribution.png
+!outputs/eda_length_by_label.png
+!outputs/eda_comment_length.png
+!outputs/ml_confusion_matrix.png
+
+# Review queues / logs
+review_queue/*
+logs/*
+!review_queue/.gitkeep
+!logs/.gitkeep
+
+# Secrets
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

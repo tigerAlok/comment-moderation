@@ -1,0 +1,77 @@
+{
+  "n_test": 31915,
+  "labels": [
+    "safe",
+    "toxic",
+    "insult",
+    "threat",
+    "identity_attack",
+    "severe_toxic"
+  ],
+  "threshold": 0.6,
+  "avg_input_tokens": 250.8,
+  "avg_output_tokens": 5.2,
+  "per_call_cost_usd": 8.151e-05,
+  "assumed_llm_latency_ms": 1200.0,
+  "measured_wall_s": {
+    "rules": 3.36,
+    "ml": 2.75,
+    "llm_mock": 3.56
+  },
+  "systems": {
+    "A) ML-only": {
+      "accuracy": 0.8986,
+      "macro_f1": 0.4689,
+      "weighted_f1": 0.908,
+      "binary": {
+        "precision": 0.6385,
+        "recall": 0.8514,
+        "f1": 0.7297,
+        "false_positives": 1534,
+        "false_negatives": 473,
+        "tp": 2709
+      },
+      "llm_calls": 0,
+      "llm_calls_per_10k": 0,
+      "cost_per_10k_usd": 0.0,
+      "avg_latency_ms_modeled": 0.1,
+      "identity_false_positives": 121
+    },
+    "B) LLM-only": {
+      "accuracy": 0.909,
+      "macro_f1": 0.3671,
+      "weighted_f1": 0.8931,
+      "binary": {
+        "precision": 0.7803,
+        "recall": 0.5157,
+        "f1": 0.621,
+        "false_positives": 462,
+        "false_negatives": 1541,
+        "tp": 1641
+      },
+      "llm_calls": 31915,
+      "llm_calls_per_10k": 10000,
+      "cost_per_10k_usd": 0.8151,
+      "avg_latency_ms_modeled": 1200.1,
+      "identity_false_positives": 74
+    },
+    "C) Hybrid": {
+      "accuracy": 0.9158,
+      "macro_f1": 0.3842,
+      "weighted_f1": 0.8997,
+      "binary": {
+        "precision": 0.8544,
+        "recall": 0.5239,
+        "f1": 0.6495,
+        "false_positives": 284,
+        "false_negatives": 1515,
+        "tp": 1667
+      },
+      "llm_calls": 6809,
+      "llm_calls_per_10k": 2133,
+      "cost_per_10k_usd": 0.1739,
+      "avg_latency_ms_modeled": 256.2,
+      "identity_false_positives": 35
+    }
+  }
+}

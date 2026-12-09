@@ -1,0 +1,4 @@
+system,macro_f1,toxic_f1,false_pos,false_neg,llm_calls,llm_calls/10k,cost_$10k,latency_ms,identity_fp
+A) ML-only,0.4689,0.7297,1534,473,0,0,0.0,0.1,121
+B) LLM-only,0.3671,0.621,462,1541,31915,10000,0.8151,1200.1,74
+C) Hybrid,0.3842,0.6495,284,1515,6809,2133,0.1739,256.2,35
