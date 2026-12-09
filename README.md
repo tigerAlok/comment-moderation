@@ -15,7 +15,7 @@ Trained and evaluated on the **real Jigsaw Toxic Comment dataset** (159,571 comm
 
 ```powershell
 pip install -r requirements.txt
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 Opens a browser app where you can type any comment and see the full decision (label, action,
