@@ -7,7 +7,15 @@ never auto-banning from a model alone.
 
 Trained and evaluated on the **real Jigsaw Toxic Comment dataset** (159,571 comments).
 
-**🔗 Live demo:** _add your Streamlit URL here_ — or run locally with `streamlit run app.py`.
+[![Live Demo](https://img.shields.io/badge/%F0%9F%9A%80_Live_Demo-Streamlit-ff4b4b?style=flat-square)](https://comment-moderation-arh2lta65dylxbx4q9vhpt.streamlit.app)
+[![Python](https://img.shields.io/badge/Python-3.13-3776ab?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.7-f7931e?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+
+**🔗 Live demo:** https://comment-moderation-arh2lta65dylxbx4q9vhpt.streamlit.app — type any comment and watch it
+route through the layers. Or run locally with `streamlit run app.py`.
+
+![Demo: a threat comment routed to human review](docs/demo.jpg)
 
 ---
 
@@ -127,12 +135,14 @@ comment-moderation/
 │   ├── moderate_cli.py    # try one comment live
 │   └── demo_pipeline.py   # example comments through the pipeline
 ├── tests/                 # 28 unit tests (rules, LLM mock, queue, pipeline)
+├── docs/demo.jpg          # screenshot used in this README
 ├── data/{raw,processed}/  # dataset (gitignored)
-├── models/                # saved pipeline (gitignored)
+├── models/                # saved pipeline (ml_pipeline.joblib is committed for the demo)
 ├── outputs/               # metrics, tables, plots, logs
 ├── review_queue/          # human review CSV
 ├── DATA_SETUP.md
-├── requirements.txt
+├── requirements.txt       # runtime deps (web app + pipeline)
+├── requirements-dev.txt   # + EDA / training / data download
 └── .env.example
 ```
 
