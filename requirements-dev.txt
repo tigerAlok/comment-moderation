@@ -1,0 +1,12 @@
+# Everything needed to run the full project locally: EDA, training, data download.
+# The deployed Streamlit app only uses requirements.txt.
+-r requirements.txt
+
+# Data download + progress bars
+tqdm>=4.66
+
+# Plotting (EDA + confusion matrix)
+matplotlib>=3.7
+
+# Optional: Kaggle CLI for fetching the dataset (see DATA_SETUP.md)
+# kaggle>=1.6

@@ -141,7 +141,8 @@ comment-moderation/
 ## Setup
 
 ```powershell
-pip install -r requirements.txt
+pip install -r requirements.txt       # just the web app / pipeline
+pip install -r requirements-dev.txt   # + EDA, training, data download (full project)
 ```
 
 **Data:** download the Jigsaw dataset into `data/raw/train.csv` (full steps in [`DATA_SETUP.md`](DATA_SETUP.md)).
@@ -176,12 +177,15 @@ python -m unittest discover -s tests
 ### Deploy the demo (free) — Streamlit Community Cloud
 1. Push this repo to GitHub (see below).
 2. Go to <https://share.streamlit.io> → **New app** → pick your repo.
-3. **Main file path:** `app.py` · **Python version:** 3.11+.
+3. **Main file path:** `app.py` · **Python version:** **3.13** (⚠️ do *not* use 3.14 —
+   `scikit-learn 1.7.0` has no wheel for it and the build fails compiling scipy).
 4. Deploy. You get a public URL like `https://your-app.streamlit.app` — put it in the README under
    "Live demo" and on your resume.
 
 > The trained model (`models/ml_pipeline.joblib`, ~5 MB) is committed on purpose so the cloud demo
 > works without you uploading anything. The 18 MB raw data and generated predictions stay gitignored.
+> `requirements.txt` is kept to the app's runtime deps; EDA/training extras live in
+> `requirements-dev.txt`.
 
 ---
 
